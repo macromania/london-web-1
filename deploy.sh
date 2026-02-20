@@ -16,8 +16,8 @@ if ! git remote get-url origin &>/dev/null; then
   exit 1
 fi
 
-# Push current directory to gh-pages branch
-git subtree push --prefix . origin gh-pages
+# Push current branch to gh-pages
+git push origin HEAD:gh-pages --force
 
 # Derive GitHub Pages URL from remote
 REMOTE_URL=$(git remote get-url origin)
