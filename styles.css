@@ -1,0 +1,238 @@
+/* ─── London-inspired palette ───────────────────────────────────────────────
+   Primary red  : #c8102e   (London Bus / Telephone Box red)
+   Navy         : #1a1a2e   (Night-sky navy)
+   White        : #ffffff
+   Off-white bg : #f9f7f4
+   ─────────────────────────────────────────────────────────────────────────── */
+
+/* Reset & base */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #222;
+  background-color: #f9f7f4;
+  line-height: 1.7;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+header {
+  background-color: #1a1a2e;
+  color: #fff;
+  text-align: center;
+  padding: 4rem 1rem 3rem;
+  position: relative;
+  overflow: hidden;
+}
+
+header::after {
+  content: "";
+  display: block;
+  height: 4px;
+  background: #c8102e;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+header h1 {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  letter-spacing: 0.06em;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+header p {
+  font-size: 1.1rem;
+  color: #c0b8d4;
+  margin-top: 0.6rem;
+  font-style: italic;
+}
+
+/* ── Navigation ─────────────────────────────────────────────────────────── */
+nav {
+  background-color: #c8102e;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+nav ul {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+}
+
+nav ul li a {
+  display: block;
+  padding: 1rem 1.75rem;
+  color: #fff;
+  text-decoration: none;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background 0.2s ease, letter-spacing 0.2s ease;
+}
+
+nav ul li a:hover,
+nav ul li a:focus {
+  background: rgba(0, 0, 0, 0.2);
+  letter-spacing: 0.12em;
+  outline: none;
+}
+
+/* ── Main content ───────────────────────────────────────────────────────── */
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+section {
+  margin-bottom: 3.5rem;
+}
+
+section h2 {
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  color: #1a1a2e;
+  border-left: 5px solid #c8102e;
+  padding-left: 0.85rem;
+  margin-bottom: 1.1rem;
+}
+
+section > p {
+  font-size: 1.05rem;
+  color: #444;
+  margin-bottom: 1rem;
+}
+
+/* ── Attractions grid ───────────────────────────────────────────────────── */
+.attractions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.25rem;
+}
+
+.attraction-card {
+  background: #fff;
+  border: 1px solid #e0dbd5;
+  border-top: 4px solid #c8102e;
+  border-radius: 6px;
+  padding: 1.4rem 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.attraction-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.attraction-card h3 {
+  font-size: 1.1rem;
+  color: #1a1a2e;
+  margin-bottom: 0.5rem;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 700;
+}
+
+.attraction-card h3::before {
+  content: "● ";
+  color: #c8102e;
+  font-size: 0.65rem;
+  vertical-align: middle;
+  margin-right: 0.2rem;
+}
+
+.attraction-card p {
+  font-size: 0.92rem;
+  color: #555;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ── Travel tips list ───────────────────────────────────────────────────── */
+.tips-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 1rem;
+}
+
+.tips-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #e8e4df;
+  font-size: 0.97rem;
+  color: #333;
+}
+
+.tips-list li::before {
+  content: "✔";
+  color: #c8102e;
+  font-weight: bold;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.tips-list li:last-child {
+  border-bottom: none;
+}
+
+/* ── Footer ─────────────────────────────────────────────────────────────── */
+footer {
+  background-color: #1a1a2e;
+  color: #9a96ad;
+  text-align: center;
+  padding: 1.75rem 1rem;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.85rem;
+  border-top: 4px solid #c8102e;
+}
+
+footer a {
+  color: #c8102e;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+footer a:hover {
+  color: #ff3355;
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  header {
+    padding: 2.5rem 1rem 2rem;
+  }
+
+  nav ul li a {
+    padding: 0.75rem 1rem;
+    font-size: 0.82rem;
+  }
+
+  .attractions-grid {
+    grid-template-columns: 1fr;
+  }
+
+  section h2 {
+    font-size: 1.4rem;
+  }
+}
